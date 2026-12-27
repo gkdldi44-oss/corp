@@ -37,7 +37,7 @@ h1{font-size:clamp(40px,4.8vw,68px);line-height:1.16;letter-spacing:-.05em;margi
 .hero .cta-row{flex-direction:column;align-items:stretch;width:100%;max-width:none;gap:14px}
 .hero .btn{min-height:60px;font-size:18px;justify-content:center}
 section{padding:84px 0;scroll-margin-top:88px}
-#quick-top,#quick-mid,#types,#steps,#questions,#trust{scroll-margin-top:88px}
+#quick-top,#quick-mid,#scope,#steps,#questions,#trust{scroll-margin-top:88px}
 .sec-k{margin:0 0 8px;color:var(--pine);font-size:12px;font-weight:800;letter-spacing:.2em}
 h2{font-size:clamp(32px,3.6vw,46px);line-height:1.22;margin:0 0 14px;letter-spacing:-.045em;font-weight:800;word-break:keep-all}
 .sub{margin:0 0 28px;color:var(--muted);max-width:40em;word-break:keep-all}
@@ -151,7 +151,7 @@ footer a{color:var(--pine);font-weight:700}
 #trust.sit .sit-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,rgba(27,46,38,.85),transparent)}
 #trust.sit .sit-cap{position:absolute;right:18px;bottom:16px;z-index:1;margin:0;font-size:12px;font-weight:600;color:rgba(255,255,255,.85);text-align:right;line-height:1.45}
 #trust.sit .sit-cap b{display:block;color:var(--sit-gold);font-size:11px;letter-spacing:.12em}
-#types.sit-types{padding:72px 0}
+#scope.sit-types{padding:72px 0}
 .sit-list{margin-top:18px;display:grid;grid-template-columns:repeat(2,1fr);background:#fbfaf7;border:1px solid #dcd9d1;border-radius:16px;overflow:hidden}
 .sit-item{position:relative;overflow:hidden;padding:22px 22px 24px;border-left:1px solid #dcd9d1;border-bottom:1px solid #dcd9d1}
 .sit-item:nth-child(2n+1){border-left:0}
