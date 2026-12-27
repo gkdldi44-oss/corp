@@ -54,16 +54,16 @@
     });
   }
 
-  function fillTypeOptions(dict) {
-    var types = (dict.form && dict.form.types) || [];
-    document.querySelectorAll("select[name='type']").forEach(function (select) {
+  function fillCapitalOptions(dict) {
+    var capitals = (dict.form && dict.form.capitals) || [];
+    document.querySelectorAll("select[name='capital']").forEach(function (select) {
       var current = select.value;
       select.textContent = "";
       var placeholder = document.createElement("option");
       placeholder.value = "";
-      placeholder.textContent = dict.form.typePlaceholder;
+      placeholder.textContent = dict.form.capitalPlaceholder;
       select.appendChild(placeholder);
-      types.forEach(function (item) {
+      capitals.forEach(function (item) {
         var option = document.createElement("option");
         option.value = item.value;
         option.textContent = item.label;
@@ -71,16 +71,16 @@
       });
       if (current) select.value = current;
     });
-    document.querySelectorAll("[data-type-pills]").forEach(function (wrap) {
-      var name = wrap.getAttribute("data-type-pills");
+    document.querySelectorAll("[data-capital-pills]").forEach(function (wrap) {
+      var name = wrap.getAttribute("data-capital-pills");
       wrap.textContent = "";
-      types.forEach(function (item) {
+      capitals.forEach(function (item) {
         var id = name + "-" + item.value;
         var label = document.createElement("label");
         label.className = "pill-opt";
         var input = document.createElement("input");
         input.type = "radio";
-        input.name = "type";
+        input.name = "capital";
         input.value = item.value;
         input.id = id;
         var span = document.createElement("span");
@@ -123,11 +123,11 @@
     });
   }
 
-  function renderScenarios(dict) {
-    var list = document.getElementById("scenarioList");
-    if (!list || !dict.scenarios) return;
+  function renderScope(dict) {
+    var list = document.getElementById("scopeList");
+    if (!list || !dict.scope) return;
     list.textContent = "";
-    dict.scenarios.items.forEach(function (item, idx) {
+    dict.scope.items.forEach(function (item, idx) {
       var article = document.createElement("article");
       article.className = "sit-item";
       var top = document.createElement("div");
@@ -215,9 +215,9 @@
     }
     applyText(document, dict);
     fillHeroTitle(dict);
-    fillTypeOptions(dict);
+    fillCapitalOptions(dict);
     renderBenefits(dict);
-    renderScenarios(dict);
+    renderScope(dict);
     renderProcess(dict);
     renderFaq(dict);
     renderTrustPoints(dict);

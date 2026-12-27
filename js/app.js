@@ -63,17 +63,17 @@
     return false;
   }
 
-  function selectedType(form) {
-    var checked = form.querySelector('input[name="type"]:checked');
+  function selectedCapital(form) {
+    var checked = form.querySelector('input[name="capital"]:checked');
     if (checked) return checked.value;
-    var select = form.querySelector('select[name="type"]');
+    var select = form.querySelector('select[name="capital"]');
     return select ? select.value : "";
   }
 
-  function typeLabel(value) {
-    var types = formCopy.types || [];
-    for (var i = 0; i < types.length; i++) {
-      if (types[i].value === value) return types[i].label;
+  function capitalLabel(value) {
+    var capitals = formCopy.capitals || [];
+    for (var i = 0; i < capitals.length; i++) {
+      if (capitals[i].value === value) return capitals[i].label;
     }
     return value;
   }
@@ -88,9 +88,9 @@
     var wechatVal = wechat ? wechat.value : "";
     if (!String(contactVal).trim() && !String(wechatVal).trim()) return { message: errors.contact, focus: contact };
     if (!contactOk(contactVal, wechatVal)) return { message: errors.contactInvalid, focus: contact };
-    if (!selectedType(form)) {
-      var typeFocus = form.querySelector('input[name="type"], select[name="type"]');
-      return { message: errors.type, focus: typeFocus };
+    if (!selectedCapital(form)) {
+      var capitalFocus = form.querySelector('input[name="capital"], select[name="capital"]');
+      return { message: errors.capital, focus: capitalFocus };
     }
     if (!agree || !agree.checked) return { message: errors.agree, focus: agree };
     return null;
@@ -105,14 +105,14 @@
     var name = form.querySelector('[name="name"]');
     var contact = form.querySelector('[name="contact"]');
     var wechat = form.querySelector('[name="wechat"]');
-    var type = selectedType(form);
+    var capital = selectedCapital(form);
     var payload = {
       name: String(name && name.value || "").trim(),
       phone: String(contact && contact.value || "").trim(),
       contact: String(contact && contact.value || "").trim(),
       wechat: String(wechat && wechat.value || "").trim(),
-      type: type,
-      typeLabel: typeLabel(type),
+      capital: capital,
+      capitalLabel: capitalLabel(capital),
       service: CONFIG.SERVICE || "중국인 한국 법인설립",
       place: place || "",
       locale: (window.I18N && window.I18N.locale) || "ko",
@@ -438,7 +438,11 @@
   document.querySelectorAll(".quick-form").forEach(function (form) {
     var sendBtn = form.querySelector('button[type="submit"]');
     var sms = setupSms(form);
-    function armAgain() { unlockSentButton(sendBtn); }
+    function armAgain() {
+      unlockSentButton(sendBtn);
+      var err = form.querySelector(".err");
+      if (err) err.textContent = "";
+    }
     form.addEventListener("input", armAgain);
     form.addEventListener("change", armAgain);
     form.addEventListener("submit", function (ev) {
@@ -544,6 +548,9 @@
   });
 
   if (form && sendBtn) {
+    function clearModalErr() { if (err) err.textContent = ""; }
+    form.addEventListener("input", clearModalErr);
+    form.addEventListener("change", clearModalErr);
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       if (form.querySelector('[name="company"]') && form.querySelector('[name="company"]').value) return;
